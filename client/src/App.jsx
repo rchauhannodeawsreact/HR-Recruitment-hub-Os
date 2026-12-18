@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Routes, Route, NavLink, useLocation, useNavigate } from 'react-router-dom';
 import { isLoggedIn, setToken } from './api';
 import JobsList from './pages/JobsList';
@@ -12,6 +12,32 @@ import FreelanceHub from './pages/FreelanceHub';
 function Navbar() {
   const navigate = useNavigate();
   const loggedIn = isLoggedIn();
+  const [installPrompt, setInstallPrompt] = useState(null);
+
+  useEffect(() => {
+    const handleBeforeInstallPrompt = (event) => {
+      event.preventDefault();
+      setInstallPrompt(event);
+    };
+    const handleAppInstalled = () => {
+      setInstallPrompt(null);
+    };
+    window.addEventListener('beforeinstallprompt', handleBeforeInstallPrompt);
+    window.addEventListener('appinstalled', handleAppInstalled);
+    return () => {
+      window.removeEventListener('beforeinstallprompt', handleBeforeInstallPrompt);
+      window.removeEventListener('appinstalled', handleAppInstalled);
+    };
+  }, []);
+
+  const installApp = async () => {
+    if (!installPrompt) return;
+    await installPrompt.prompt();
+    const { outcome } = await installPrompt.userChoice;
+    if (outcome === 'accepted') {
+      setInstallPrompt(null);
+    }
+  };
 
   const logout = () => {
     setToken(null);
@@ -28,6 +54,11 @@ function Navbar() {
           Jobs
         </NavLink>
         <NavLink to="/freelance">Freelance</NavLink>
+        {installPrompt && (
+          <button type="button" className="btn btn-primary btn-sm" onClick={installApp}>
+            Install App
+          </button>
+        )}
         {loggedIn ? (
           <>
             <NavLink to="/admin">Dashboard</NavLink>
