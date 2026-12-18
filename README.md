@@ -97,6 +97,18 @@ Change the demo admin credentials before using the application in production.
 The image includes the project [LICENSE](./LICENSE), whose terms require prior
 written approval for deployment or other use.
 
+### Install as a PWA
+
+RecruitHub includes a web app manifest and service worker. After starting the
+application over `http://localhost:3000`, use the browser's **Install app** or
+**Add to Home screen** command. The production deployment must use HTTPS for
+PWA installation; `localhost` is also treated as a secure development origin.
+
+The service worker caches the application shell for offline startup, while API
+requests continue to use the live server. Deploy a new image normally; the
+service worker uses a versioned cache name and removes older cached shells on
+activation.
+
 ## Deploy to Wasmer Edge (free)
 
 ### 1. Install Wasmer CLI & login
