@@ -1,0 +1,13 @@
+kind: wasmer.io/App.v0
+name: hr-recruit
+# Change to your Wasmer username
+owner: YOUR_WASMER_USERNAME
+package: .
+# Persistent storage for the JSON database
+volumes:
+  - name: data
+    mount: /data
+# Make the data directory available to the Node process
+env:
+  DATA_DIR: /data
+  PORT: "3000"

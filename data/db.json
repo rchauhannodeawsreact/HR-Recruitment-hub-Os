@@ -1,0 +1,42 @@
+{
+  "jobs": [
+    {
+      "id": "job-1",
+      "title": "Frontend Engineer",
+      "department": "Engineering",
+      "location": "Remote",
+      "type": "Full-time",
+      "description": "We are looking for a React-focused frontend engineer to build beautiful product experiences.",
+      "requirements": [
+        "React",
+        "TypeScript",
+        "CSS",
+        "3+ years experience"
+      ],
+      "status": "open",
+      "createdAt": "2026-12-17T08:44:24.597Z",
+      "updatedAt": "2026-12-17T08:44:24.597Z"
+    },
+    {
+      "id": "job-2",
+      "title": "People Operations Specialist",
+      "department": "People",
+      "location": "Bangalore / Hybrid",
+      "type": "Full-time",
+      "description": "Help us scale our hiring processes, candidate experience and internal people programs.",
+      "requirements": [
+        "HR experience",
+        "ATS tools",
+        "Excellent communication"
+      ],
+      "status": "open",
+      "createdAt": "2026-12-17T08:44:24.597Z",
+      "updatedAt": "2026-12-17T08:44:24.597Z"
+    }
+  ],
+  "applications": [],
+  "admin": {
+    "username": "admin",
+    "password": "admin123"
+  }
+}

@@ -1,0 +1,22 @@
+[package]
+name = "hr-recruit"
+version = "1.0.0"
+description = "HR Recruitment web app – React + Express + JSON DB"
+license = "MIT"
+
+[dependencies]
+# Edge.js provides the Node.js-compatible runtime on Wasmer Edge
+"wasmer/edgejs" = "*"
+
+[fs]
+# Map the whole project so server + built client are available
+"/" = "."
+
+[[command]]
+name = "script"
+module = "wasmer/edgejs:node"
+runner = "https://webc.org/runner/wasi"
+[command.annotations.wasi]
+# Run the Express server
+main-args = ["server/server.js"]
+env = ["PORT=3000", "DATA_DIR=/data"]
