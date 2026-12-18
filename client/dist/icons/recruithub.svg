@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-labelledby="title desc">
+  <title id="title">RecruitHub</title>
+  <desc id="desc">RecruitHub app icon with an R shape.</desc>
+  <rect width="512" height="512" rx="96" fill="#111827"/>
+  <path fill="#38bdf8" d="M145 112h117c65 0 105 34 105 89 0 39-22 68-58 81l72 118h-78l-61-105h-27v105h-70V112zm70 59v66h42c24 0 39-12 39-34 0-21-15-32-39-32h-42z"/>
+</svg>

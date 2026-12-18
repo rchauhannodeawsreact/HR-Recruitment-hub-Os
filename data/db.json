@@ -38,5 +38,10 @@
   "admin": {
     "username": "admin",
     "password": "admin123"
+  },
+  "affiliateJobs": {},
+  "affiliateSync": {
+    "fetchedAt": "2026-12-18T08:05:30.302Z",
+    "sources": []
   }
 }
