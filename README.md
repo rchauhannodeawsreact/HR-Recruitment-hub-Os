@@ -132,4 +132,6 @@ Each feed item can provide `title`, `company`/`company_name`, `location`, `descr
 
 ## License
 
-MIT – use freely.
+Proprietary — all rights reserved. Use, copying, modification, deployment, or
+distribution requires prior written approval from the project developer(s).
+See [LICENSE](./LICENSE) for the full terms.
