@@ -26,6 +26,11 @@ hr-recruit/
 
 ## Local development
 
+### Prerequisites
+
+- Node.js 20 or later and npm
+- Docker Engine or Docker Desktop for container deployment
+
 ```bash
 # Install everything
 npm run install:all
@@ -39,12 +44,58 @@ cd client && npm run dev
 
 Open http://localhost:5173
 
+The local JSON database is created at `data/db.json` on the first server start.
+
 ### Production-like local run
 
 ```bash
 npm run build          # builds React into client/dist
 cd server && npm start # serves API + static frontend on :3000
 ```
+
+Open http://localhost:3000
+
+## Run with Docker
+
+The [Dockerfile](./Dockerfile) builds the React frontend and packages it with
+the Express server in a production image. The database is stored in `/data`,
+so mount a named volume to preserve jobs and applications when the container is
+replaced.
+
+### Build the image
+
+Run this command from the repository root:
+
+```bash
+docker build -t hr-recruit .
+```
+
+### Start the container
+
+```bash
+docker run --name hr-recruit \
+  --publish 3000:3000 \
+  --volume hr-recruit-data:/data \
+  hr-recruit
+```
+
+Open http://localhost:3000. Stop the container with `docker stop hr-recruit`
+and start it again with `docker start hr-recruit`; the named volume keeps the
+database contents.
+
+To configure affiliate feeds in Docker, pass environment variables at startup:
+
+```bash
+docker run --name hr-recruit \
+  --publish 3000:3000 \
+  --volume hr-recruit-data:/data \
+  --env AFFILIATE_FEEDS='[{"id":"partner-board","name":"Partner Board","url":"https://example.com/jobs.json","itemsPath":"jobs"}]' \
+  hr-recruit
+```
+
+Change the demo admin credentials before using the application in production.
+The image includes the project [LICENSE](./LICENSE), whose terms require prior
+written approval for deployment or other use.
 
 ## Deploy to Wasmer Edge (free)
 
