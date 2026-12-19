@@ -10,6 +10,7 @@ Designed to be hosted **for free on Wasmer Edge**.
 - Candidate applications (name, email, phone, resume URL, cover letter)
 - Admin login (demo: `admin` / `admin123`)
 - Admin dashboard: manage jobs & applications, change status pipeline
+- Installable Progressive Web App (PWA) with precached assets and offline shell fallback
 - Persistent JSON database (via Wasmer Volume on Edge)
 
 ## Project structure
@@ -49,11 +50,17 @@ The local JSON database is created at `data/db.json` on the first server start.
 ### Production-like local run
 
 ```bash
-npm run build          # builds React into client/dist
-cd server && npm start # serves API + static frontend on :3000
+npm run build:pwa      # builds React + PWA precache manifest into client/dist
+npm start              # serves API + static PWA frontend on :3000
 ```
 
-Open http://localhost:3000
+Or build and start in one step:
+
+```bash
+npm run start:pwa
+```
+
+Open `http://localhost:3000` (if port `3000` is already in use, run `PORT=3001 npm start` and open `http://localhost:3001`).
 
 ## Run with Docker
 
@@ -99,15 +106,15 @@ written approval for deployment or other use.
 
 ### Install as a PWA
 
-RecruitHub includes a web app manifest and service worker. After starting the
-application over `http://localhost:3000`, use the browser's **Install app** or
-**Add to Home screen** command. The production deployment must use HTTPS for
-PWA installation; `localhost` is also treated as a secure development origin.
+RecruitHub is packaged as an installable Progressive Web App (`client/public/manifest.webmanifest`, `client/public/sw.js`, and SVG/PNG icons in `client/public/icons/` including `192x192`, `512x512`, `512x512` maskable, and `180x180` Apple touch icons).
 
-The service worker caches the application shell for offline startup, while API
-requests continue to use the live server. Deploy a new image normally; the
-service worker uses a versioned cache name and removes older cached shells on
-activation.
+During `npm run build` / `npm run build:pwa`, `client/vite.config.js` computes a content hash for the built files in `client/dist/` and injects `CACHE_VERSION` and `PRECACHE_ASSETS` into `client/dist/sw.js`.
+
+After starting the production build over `http://localhost:3000` (or another `PORT`, or `HTTPS` in production; `localhost` is treated as a secure origin):
+
+- Click the **Install App** button in the navbar when the browser fires `beforeinstallprompt`, or use the browser's **Install app** / **Add to Home screen** command.
+- The service worker precaches the app shell, icons, and bundled JS/CSS assets for offline startup and SPA navigation fallback (`/index.html`), while `/api/*` requests continue to use the live server.
+- Deploying a new build automatically generates a new `CACHE_VERSION` and removes older cached shells on service worker activation.
 
 ## Deploy to Wasmer Edge (free)
 
